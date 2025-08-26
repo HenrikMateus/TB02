@@ -1,0 +1,203 @@
+/* styles.css */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f0f0f0;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.player-info {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    min-width: 150px;
+}
+
+.player-info h2 {
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+.player-info p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 400px;
+    height: 400px;
+    border: 3px solid #333;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.square {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.square.light {
+    background-color: #f0d9b5;
+}
+
+.square.dark {
+    background-color: #b58863;
+}
+
+.square:hover {
+    transform: scale(1.05);
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.3);
+}
+
+.square.highlight {
+    background-color: #90EE90;
+    box-shadow: inset 0 0 20px rgba(0,255,0,0.5);
+}
+
+.square.selected {
+    background-color: #FFD700;
+    box-shadow: inset 0 0 20px rgba(255,215,0,0.7);
+}
+
+.piece {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    transition: all 0.2s ease;
+    cursor: grab;
+}
+
+.piece:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.piece.player1 {
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    border: 2px solid #990000;
+}
+
+.piece.player2 {
+    background: linear-gradient(135deg, #4444ff, #0000cc);
+    border: 2px solid #000099;
+}
+
+.piece.queen {
+    background: linear-gradient(135deg, #ffaa00, #ff8800);
+    border: 2px solid #cc6600;
+    font-size: 24px;
+}
+
+.restart-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 24px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.restart-btn:hover {
+    background: linear-gradient(135deg, #45a049, #4CAF50);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.restart-btn:active {
+    transform: translateY(0);
+}
+
+/* Estilos para mensagens */
+.message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s ease-out;
+}
+
+.message.error {
+    background: linear-gradient(135deg, #ff4444, #cc0000);
+    border-left: 4px solid #990000;
+}
+
+.message.info {
+    background: linear-gradient(135deg, #44aa44, #228822);
+    border-left: 4px solid #116611;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .board {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .piece {
+        font-size: 16px;
+    }
+    
+    .piece.queen {
+        font-size: 20px;
+    }
+}
+
+
